@@ -3,10 +3,30 @@ import { Link } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 const RANGE_PRODUCTS = [
-  { title: <>Grains<br />&amp; Staples</>, desc: 'Rice, wheat, sugar and everyday staples for wholesale and retail supply.' },
-  { title: <>Spices<br />&amp; Masalas</>, desc: 'Whole spices and blends.' },
-  { title: <>Oils &amp;<br />Coconut</>, desc: 'Bulk and retail-ready formats.' },
-  { title: <>Snacks<br />&amp; FMCG</>, desc: 'Demand-led products for your market.' },
+  {
+    title: <>Grains<br />&amp; Staples</>,
+    desc: 'Rice, wheat, sugar and everyday staples for wholesale and retail supply.',
+    image: 'https://www.dhartiexim.com/indian-agricultural-products-grains-rice-and-pulse.jpg',
+    imageAlt: 'Assorted Indian rice, wheat and pulses',
+  },
+  {
+    title: <>Spices<br />&amp; Masalas</>,
+    desc: 'Whole spices and blends.',
+    image: 'https://www.nutrigrainlabs.com/images/cat-spices.png',
+    imageAlt: 'Indian whole spices and ground masalas',
+  },
+  {
+    title: <>Oils &amp;<br />Coconut</>,
+    desc: 'Bulk and retail-ready formats.',
+    image: 'https://www.hebbevufresh.com/cdn/shop/files/Gir_CoconutOilThumbnails.png?v=1759233259&width=1445',
+    imageAlt: 'Coconut oil and Indian ghee products',
+  },
+  {
+    title: <>Snacks<br />&amp; FMCG</>,
+    desc: 'Demand-led products for your market.',
+    image: 'https://indiainsydney.com.au/cdn/shop/collections/photo_2026-05-06_21-41-06.jpg?v=1778068158',
+    imageAlt: 'Assorted packaged Indian snacks and biscuits',
+  },
 ];
 
 const MARKETS = [
@@ -459,7 +479,22 @@ export default function Home() {
             <div className="products-track">
               {LOOPED_RANGE_PRODUCTS.map((p, i) => (
                 <article className="product" key={i} aria-hidden={i >= RANGE_PRODUCTS.length}>
-                  <div className="product-art"></div>
+                  <div className="product-art">
+                    <img
+                      className="product-image"
+                      src={p.image}
+                      alt={p.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      style={{
+                        display: 'block',
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        borderRadius: 'inherit',
+                      }}
+                    />
+                  </div>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
                 </article>
