@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
@@ -9,24 +10,28 @@ const STORY_STEPS = [
     title: 'Private labeling',
     text: 'Your brand, your label design.',
     imageLabel: 'Private label packaging',
+    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '02',
     title: 'Custom pack sizes',
     text: 'From bulk to retail-ready packs.',
     imageLabel: 'Custom pack sizes',
+    image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '03',
     title: 'Compliant packaging',
     text: 'Prepared to your country’s requirements.',
     imageLabel: 'Packaging & compliance',
+    image: 'https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '04',
     title: 'Bulk-to-retail repacking',
     text: 'Ready to sell on arrival.',
     imageLabel: 'Bulk to retail',
+    image: 'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1200&q=85',
   },
 ];
 
@@ -63,7 +68,7 @@ export default function Customization() {
 
   return (
     <>
-      {/* Hero */}
+      {/* HERO */}
       <section className="page-hero">
         <HeroBgSlider />
 
@@ -81,7 +86,15 @@ export default function Customization() {
             bulk-to-retail repacking, all handled before your order ships.
           </p>
 
-          <div className="reveal" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '24px' }}>
+          <div
+            className="reveal"
+            style={{
+              display: 'flex',
+              gap: '12px',
+              flexWrap: 'wrap',
+              marginTop: '24px',
+            }}
+          >
             <Link to="/contact" className="btn cta">
               Discuss Your Requirements
             </Link>
@@ -93,11 +106,13 @@ export default function Customization() {
         </div>
       </section>
 
-      {/* Customization capabilities */}
+      {/* CUSTOMIZATION CAPABILITIES */}
       <section className="custom-story">
         <div className="wrap">
           <div className="custom-story-intro reveal">
-            <span className="eyebrow">Customization &amp; private label</span>
+            <span className="eyebrow">
+              Customization &amp; private label
+            </span>
 
             <h2>
               Prepared for your market,
@@ -121,8 +136,16 @@ export default function Customization() {
               >
                 <div className="custom-story-media reveal">
                   <div className="custom-image-placeholder">
-                    <span>{step.imageLabel}</span>
-                    <small>Image placeholder</small>
+                    <img
+                      src={step.image}
+                      alt={step.imageLabel}
+                      className="custom-story-image"
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
                   </div>
                 </div>
 
@@ -146,11 +169,13 @@ export default function Customization() {
         </div>
       </section>
 
-      {/* How it works */}
+      {/* HOW IT WORKS */}
       <section className="section how-it-works">
         <div className="wrap">
           <div className="section-head">
-            <div className="eyebrow reveal">How it works</div>
+            <div className="eyebrow reveal">
+              How it works
+            </div>
 
             <h2
               className="display text-reveal reveal"
@@ -180,7 +205,7 @@ export default function Customization() {
         </div>
       </section>
 
-      {/* Lower body */}
+      {/* LOWER BODY */}
       <section className="value-prop">
         <div className="wrap">
           <h2 className="reveal">
