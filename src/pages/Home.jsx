@@ -24,8 +24,8 @@ const RANGE_PRODUCTS = [
   {
     title: <>Snacks<br />&amp; FMCG</>,
     desc: 'Demand-led products for your market.',
-    image: 'https://indiainsydney.com.au/cdn/shop/collections/photo_2026-05-06_21-41-06.jpg?v=1778068158',
-    imageAlt: 'Assorted packaged Indian snacks and biscuits',
+    image: 'https://cirkle.market/images/category-namkeen.webp',
+    imageAlt: 'Assorted Indian packaged snacks including chips and namkeen',
   },
 ];
 
