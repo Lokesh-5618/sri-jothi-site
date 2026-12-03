@@ -10776,3 +10776,44 @@ body .section .wrap .home-section-head > .display {
     width: min(100%, 220px);
   }
 }
+
+/* ============================================================
+   HOME — INDIAN PRODUCTS IMAGE FIX
+   Keep the original carousel/card design, but show the real
+   product photography without the old illustrated label overlay.
+   ============================================================ */
+.home-page-active .products-track .product-art {
+  width: 136px;
+  height: 136px;
+  aspect-ratio: 1 / 1;
+  right: 24px;
+  top: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: transparent;
+  isolation: isolate;
+}
+.home-page-active .products-track .product-art::before,
+.home-page-active .products-track .product-art::after {
+  content: none;
+  display: none;
+}
+.home-page-active .products-track .product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+.home-page-active .products-track .product:hover .product-art {
+  transform: scale(1.04);
+}
+@media (max-width: 640px) {
+  .home-page-active .products-track .product-art {
+    width: 112px;
+    height: 112px;
+    right: 18px;
+    top: 30px;
+  }
+}
