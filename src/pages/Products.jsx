@@ -1,9 +1,9 @@
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
 import HeroBgSlider from '../components/HeroBgSlider';
 
-// Product photography. Replace with locally hosted assets if preferred.
 const products = [
   {
     num: '01',
@@ -72,7 +72,7 @@ const products = [
     images: [
       'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85',
       'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85',
-      'https://images.unsplash.com/photo-1601593768794-3f9b4f5f4e7d?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1000&q=85',
     ],
   },
 ];
@@ -81,7 +81,10 @@ function ProductImageSlider({ images, title }) {
   const [activeImage, setActiveImage] = useState(0);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
     if (reduceMotion || images.length < 2) return undefined;
 
     const timer = window.setInterval(() => {
@@ -92,20 +95,36 @@ function ProductImageSlider({ images, title }) {
   }, [images]);
 
   return (
-    <div className="product-card-media product-image-slider" aria-label={`${title} image gallery`}>
+    <div
+      className="product-card-media product-image-slider"
+      aria-label={`${title} image gallery`}
+    >
       {images.map((image, index) => (
         <img
           key={image}
           src={image}
           alt={`${title} product photography ${index + 1}`}
           className={`product-slide${index === activeImage ? ' is-active' : ''}`}
-          loading={index === 0 ? 'eager' : 'lazy'}
+          loading="eager"
+          decoding="async"
+          onError={(event) => {
+            const fallback = images[0];
+
+            if (event.currentTarget.src !== fallback) {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = fallback;
+            }
+          }}
           aria-hidden={index !== activeImage}
         />
       ))}
+
       <div className="product-slide-dots" aria-hidden="true">
         {images.map((image, index) => (
-          <span key={image} className={index === activeImage ? 'is-active' : ''} />
+          <span
+            key={image}
+            className={index === activeImage ? 'is-active' : ''}
+          />
         ))}
       </div>
     </div>
@@ -120,11 +139,16 @@ export default function Products() {
       {/* HERO */}
       <section className="page-hero">
         <HeroBgSlider />
+
         <div className="wrap" data-stagger>
           <p className="eyebrow reveal">Products</p>
+
           <h1 className="text-reveal reveal">
-            <span>A wide range of Indian products, sourced and prepared to order.</span>
+            <span>
+              A wide range of Indian products, sourced and prepared to order.
+            </span>
           </h1>
+
           <p className="reveal">
             Explore our main categories below. Tell us your market and required
             volumes, and we’ll prepare a tailored catalogue and quotation,
@@ -140,32 +164,51 @@ export default function Products() {
             {products.map((product) => (
               <div className="product-card reveal" key={product.title}>
                 <div className="product-card-body">
-                  <span className="product-card-num">{product.num}</span>
+                  <span className="product-card-num">
+                    {product.num}
+                  </span>
+
                   <h3>{product.title}</h3>
+
                   <p>{product.desc}</p>
+
                   <Link className="tag" to="/contact">
                     Request a quote
+
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M7 17L17 7M17 7H7M17 7v10" />
                     </svg>
                   </Link>
                 </div>
-                <ProductImageSlider images={product.images} title={product.title} />
+
+                <ProductImageSlider
+                  images={product.images}
+                  title={product.title}
+                />
               </div>
             ))}
 
+            {/* CUSTOM PRODUCT CARD */}
             <div className="product-card highlight reveal">
               <div className="product-card-body">
                 <span className="product-card-num">08</span>
+
                 <h3>Not seeing what you need?</h3>
-                <p>If it's an Indian FMCG product, there's a good chance we can source it.</p>
+
+                <p>
+                  If it's an Indian FMCG product, there's a good chance
+                  we can source it.
+                </p>
+
                 <Link className="tag" to="/contact">
                   Ask us
+
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7 17L17 7M17 7H7M17 7v10" />
                   </svg>
                 </Link>
               </div>
+
               <div className="product-card-media product-card-media-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 5v14M5 12h14" />
@@ -179,12 +222,16 @@ export default function Products() {
       {/* CUSTOMIZATION BANNER */}
       <section className="callout">
         <div className="wrap">
-          <h2 className="reveal">Want it under your own brand?</h2>
+          <h2 className="reveal">
+            Want it under your own brand?
+          </h2>
+
           <p className="reveal">
             Your label, your pack size, your packaging. We prepare every order
             exactly as you ask, according to your country’s requirements,
             before it leaves India.
           </p>
+
           <Link to="/customization" className="btn cta reveal">
             See How Customization Works →
           </Link>
