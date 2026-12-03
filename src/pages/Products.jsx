@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
 import HeroBgSlider from '../components/HeroBgSlider';
 
-// Placeholder image sets for now. Replace these URLs with real product photography later.
+// Product photography. Replace with locally hosted assets if preferred.
 const products = [
   {
     num: '01',
     title: 'Grains & staples',
     desc: 'Rice, wheat, and sugar sourced in bulk or prepared for retail.',
     images: [
-      'https://placehold.co/800x800/dbe9d2/174635?text=Grains+%26+Staples+1',
-      'https://placehold.co/800x800/c3dcba/174635?text=Grains+%26+Staples+2',
-      'https://placehold.co/800x800/e9dfd2/174635?text=Grains+%26+Staples+3',
+      'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=1000&q=85',
     ],
   },
   {
@@ -20,29 +20,29 @@ const products = [
     title: 'Spices & masala',
     desc: 'Authentic Indian spices and blends, whole or ground to spec.',
     images: [
-      'https://placehold.co/800x800/c3dcba/174635?text=Spices+%26+Masala+1',
-      'https://placehold.co/800x800/e9dfd2/174635?text=Spices+%26+Masala+2',
-      'https://placehold.co/800x800/dbe9d2/174635?text=Spices+%26+Masala+3',
+      'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=1000&q=85',
     ],
   },
   {
-  num: '03',
-  title: 'Edible Oils & Indian Ghee',
-  desc: 'A range of cooking oils and traditional Indian ghee, available in bulk and retail-ready packaging.',
-  images: [
-    'https://placehold.co/800x800/dbe9d2/174635?text=Edible+Oils+%26+Ghee+1',
-    'https://placehold.co/800x800/e9dfd2/174635?text=Edible+Oils+%26+Ghee+2',
-    'https://placehold.co/800x800/c3dcba/174635?text=Edible+Oils+%26+Ghee+3',
-  ],
-},
+    num: '03',
+    title: 'Edible Oils & Indian Ghee',
+    desc: 'A range of cooking oils and traditional Indian ghee, available in bulk and retail-ready packaging.',
+    images: [
+      'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=1000&q=85',
+    ],
+  },
   {
     num: '04',
     title: 'Coconut products',
     desc: 'Coconut oil, desiccated coconut, and related coconut goods.',
     images: [
-      'https://placehold.co/800x800/c3dcba/174635?text=Coconut+Products+1',
-      'https://placehold.co/800x800/dbe9d2/174635?text=Coconut+Products+2',
-      'https://placehold.co/800x800/e9dfd2/174635?text=Coconut+Products+3',
+      'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1550828520-4cb496926fc9?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1580984969071-a8da5656c2fb?auto=format&fit=crop&w=1000&q=85',
     ],
   },
   {
@@ -50,29 +50,29 @@ const products = [
     title: 'Fresh fruits (seasonal)',
     desc: 'Seasonal Indian fruit exports, subject to availability.',
     images: [
-      'https://placehold.co/800x800/dbe9d2/174635?text=Fresh+Fruits+1',
-      'https://placehold.co/800x800/e9dfd2/174635?text=Fresh+Fruits+2',
-      'https://placehold.co/800x800/c3dcba/174635?text=Fresh+Fruits+3',
+      'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85',
     ],
   },
   {
-  num: '06',
-  title: 'Kitchenware & Indian Hotel Appliances',
-  desc: 'HORECA supplies, including traditional and modern Indian kitchenware, commercial hotel appliances, and food service equipment.',
-  images: [
-    'https://placehold.co/800x800/c3dcba/174635?text=Kitchenware+1',
-    'https://placehold.co/800x800/dbe9d2/174635?text=Hotel+Appliances+2',
-    'https://placehold.co/800x800/e9dfd2/174635?text=HORECA+Supplies+3',
-  ],
-},
+    num: '06',
+    title: 'Kitchenware & Indian Hotel Appliances',
+    desc: 'HORECA supplies, including traditional and modern Indian kitchenware, commercial hotel appliances, and food service equipment.',
+    images: [
+      'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1556911261-6bd341186b2f?auto=format&fit=crop&w=1000&q=85',
+    ],
+  },
   {
     num: '07',
     title: 'Seasonal FMCG items',
     desc: 'A rotating range of Indian FMCG products based on demand.',
     images: [
-      'https://placehold.co/800x800/dbe9d2/174635?text=FMCG+Items+1',
-      'https://placehold.co/800x800/c3dcba/174635?text=FMCG+Items+2',
-      'https://placehold.co/800x800/e9dfd2/174635?text=FMCG+Items+3',
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1601593768794-3f9b4f5f4e7d?auto=format&fit=crop&w=1000&q=85',
     ],
   },
 ];
@@ -97,7 +97,7 @@ function ProductImageSlider({ images, title }) {
         <img
           key={image}
           src={image}
-          alt={`${title} — placeholder view ${index + 1}`}
+          alt={`${title} product photography ${index + 1}`}
           className={`product-slide${index === activeImage ? ' is-active' : ''}`}
           loading={index === 0 ? 'eager' : 'lazy'}
           aria-hidden={index !== activeImage}
