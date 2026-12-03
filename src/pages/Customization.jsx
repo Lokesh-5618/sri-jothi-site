@@ -10,28 +10,32 @@ const STORY_STEPS = [
     title: 'Private labeling',
     text: 'Your brand, your label design.',
     imageLabel: 'Private label packaging',
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1200&q=85',
+    image:
+      'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '02',
     title: 'Custom pack sizes',
     text: 'From bulk to retail-ready packs.',
     imageLabel: 'Custom pack sizes',
-    image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85',
+    image:
+      'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '03',
     title: 'Compliant packaging',
     text: 'Prepared to your country’s requirements.',
-    imageLabel: 'Packaging & compliance',
-    image: 'https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=85',
+    imageLabel: 'Packaging and compliance',
+    image:
+      'https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=85',
   },
   {
     num: '04',
     title: 'Bulk-to-retail repacking',
     text: 'Ready to sell on arrival.',
-    imageLabel: 'Bulk to retail',
-    image: 'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1200&q=85',
+    imageLabel: 'Bulk to retail packaging',
+    image:
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85',
   },
 ];
 
@@ -63,6 +67,32 @@ const HOW_IT_WORKS = [
   },
 ];
 
+function CustomStoryImage({ image, imageLabel }) {
+  const fallbackImage =
+    'https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1200&q=85';
+
+  return (
+    <div className="custom-story-media reveal">
+      <div className="custom-image-placeholder">
+        <img
+          src={image}
+          alt={imageLabel}
+          className="custom-story-image"
+          loading="eager"
+          decoding="async"
+          onError={(event) => {
+            if (event.currentTarget.src !== fallbackImage) {
+              event.currentTarget.src = fallbackImage;
+            } else {
+              event.currentTarget.onerror = null;
+            }
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function Customization() {
   useScrollReveal();
 
@@ -78,7 +108,9 @@ export default function Customization() {
           </p>
 
           <h1 className="text-reveal reveal">
-            <span>Prepared exactly the way your market needs it.</span>
+            <span>
+              Prepared exactly the way your market needs it.
+            </span>
           </h1>
 
           <p className="reveal">
@@ -127,27 +159,17 @@ export default function Customization() {
           </div>
 
           <div className="custom-story-list">
-            {STORY_STEPS.map((step, i) => (
+            {STORY_STEPS.map((step, index) => (
               <article
                 className={`custom-story-item ${
-                  i % 2 === 1 ? 'reverse' : ''
+                  index % 2 === 1 ? 'reverse' : ''
                 }`}
                 key={step.num}
               >
-                <div className="custom-story-media reveal">
-                  <div className="custom-image-placeholder">
-                    <img
-                      src={step.image}
-                      alt={step.imageLabel}
-                      className="custom-story-image"
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  </div>
-                </div>
+                <CustomStoryImage
+                  image={step.image}
+                  imageLabel={step.imageLabel}
+                />
 
                 <div className="custom-story-copy reveal">
                   <span className="custom-story-num">
@@ -157,7 +179,7 @@ export default function Customization() {
                   <div
                     className="custom-story-line"
                     aria-hidden="true"
-                  ></div>
+                  />
 
                   <h3>{step.title}</h3>
 
