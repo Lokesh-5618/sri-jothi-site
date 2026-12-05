@@ -9,6 +9,7 @@ const slides = [
   { label: 'Image 4' }
 ];
 
+
 export default function HeroBgSlider() {
   return (
     <div className="page-hero-bg" aria-hidden="true">
