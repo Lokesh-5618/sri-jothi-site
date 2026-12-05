@@ -1,14 +1,17 @@
 
 import React from 'react';
+
 import abi1 from '../assets/abi1.png';
+import abi2 from '../assets/abi2.png';
+import abi3 from '../assets/abi3.png';
+import abi4 from '../assets/abi4.png';
 
 const slides = [
-  { src: abi1, alt: 'Sri Jothi Traders warehouse and operations' },
-  { label: 'Image 2' },
-  { label: 'Image 3' },
-  { label: 'Image 4' }
+  { src: abi1 },
+  { src: abi2 },
+  { src: abi3 },
+  { src: abi4 }
 ];
-
 
 export default function HeroBgSlider() {
   return (
@@ -16,15 +19,11 @@ export default function HeroBgSlider() {
       <div className="phb-track">
         {[...slides, ...slides].map((slide, i) => (
           <div className="phb-slide" key={i}>
-            {slide.src ? (
-              <img
-                src={slide.src}
-                alt=""
-                className="phb-image"
-              />
-            ) : (
-              <span>{slide.label}</span>
-            )}
+            <img
+              src={slide.src}
+              alt=""
+              className="phb-image"
+            />
           </div>
         ))}
       </div>
