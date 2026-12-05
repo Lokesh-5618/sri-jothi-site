@@ -1,6 +1,6 @@
 
 import React from 'react';
-import abi1 from './assets/abi1.png';
+import abi1 from '../assets/abi1.png';
 
 const slides = [
   { src: abi1, alt: 'Sri Jothi Traders warehouse and operations' },
