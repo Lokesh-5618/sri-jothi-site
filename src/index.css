@@ -4595,6 +4595,7 @@ html, body {
 }
 
 
+
 /* ===== What we do: reveal details inside the SAME capability card ===== */
 .dark-section .cap-grid {
   overflow: visible;
@@ -10941,39 +10942,55 @@ body .section .wrap .home-section-head > .display {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
+/* ============================================================
+   PRODUCT LISTING — CONSISTENT MOBILE/TABLET LAYOUT  (FIXED)
+   Replaces the old 900px / 600px blocks. Matches the specificity
+   of the even-card rule above so every card (odd, even,
+   highlight) stacks identically: text first, then image.
+   ============================================================ */
 @media (max-width: 900px) {
-  .product-grid > .product-card {
+  .product-grid > .product-card,
+  .product-grid > .product-card:nth-child(even),
+  .product-grid > .product-card:nth-child(even):not(.highlight) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
     height: auto;
     min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
   }
 
-  .product-grid > .product-card .product-card-body {
-    min-height: 250px;
+  .product-grid > .product-card > .product-card-body {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 32px;
     overflow: visible;
   }
 
-  .product-grid > .product-card .product-card-media {
+  .product-grid > .product-card > .product-card-media,
+  .product-grid > .product-card:nth-child(even):not(.highlight) > .product-card-media {
+    grid-column: 1;
     grid-row: 2;
-    height: 360px;
-    min-height: 360px;
+    order: initial;
+    width: 100%;
+    height: auto;
+    min-height: 0;
     aspect-ratio: 4 / 3;
   }
 
-  .product-grid > .product-card:nth-child(even):not(.highlight) .product-card-media {
-    order: initial;
+  .product-grid > .product-card .product-card-body p {
+    max-width: none;
   }
 }
 
 @media (max-width: 600px) {
-  .product-grid > .product-card .product-card-body {
-    min-height: 220px;
+  .product-grid > .product-card > .product-card-body {
     padding: 26px 24px;
   }
 
-  .product-grid > .product-card .product-card-media {
-    height: 280px;
-    min-height: 280px;
+  .product-grid > .product-card > .product-card-media,
+  .product-grid > .product-card:nth-child(even):not(.highlight) > .product-card-media {
+    aspect-ratio: 4 / 3;
   }
 }
 
