@@ -11232,3 +11232,38 @@ body .section .wrap .home-section-head > .display {
     font-size: 14px !important;
   }
 }
+.hero-slide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-slide::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px);
+  transform: scale(1.04);
+  z-index: -2;
+}
+
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  z-index: -1;
+}
+
+.hero-slide-label {
+  position: relative;
+  z-index: 1;
+}
