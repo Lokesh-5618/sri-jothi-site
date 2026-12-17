@@ -1,48 +1,34 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
+import hex1 from '../assets/hex1.png';
+import hex2 from '../assets/hex2.png';
+import hex3 from '../assets/hex3.png';
 
 const RANGE_PRODUCTS = [
-  {
-    title: <>Grains<br />&amp; Staples</>,
-    desc: 'Rice, wheat, sugar and everyday staples for wholesale and retail supply.',
-    image: 'https://www.dhartiexim.com/indian-agricultural-products-grains-rice-and-pulse.jpg',
-    imageAlt: 'Assorted Indian rice, wheat and pulses',
-  },
-  {
-    title: <>Spices<br />&amp; Masalas</>,
-    desc: 'Whole spices and blends.',
-    image: 'https://www.nutrigrainlabs.com/images/cat-spices.png',
-    imageAlt: 'Indian whole spices and ground masalas',
-  },
-  {
-    title: <>Oils &amp;<br />Coconut</>,
-    desc: 'Bulk and retail-ready formats.',
-    image: 'https://www.hebbevufresh.com/cdn/shop/files/Gir_CoconutOilThumbnails.png?v=1759233259&width=1445',
-    imageAlt: 'Coconut oil and Indian ghee products',
-  },
-  {
-    title: <>Snacks<br />&amp; FMCG</>,
-    desc: 'Demand-led products for your market.',
-    image: 'https://cirkle.market/images/category-namkeen.webp',
-    imageAlt: 'Assorted Indian packaged snacks including chips and namkeen',
-  },
+  { title: <>Grains<br />&amp; Staples</>, desc: 'Rice, wheat, sugar and everyday staples for wholesale and retail supply.' },
+  { title: <>Spices<br />&amp; Masalas</>, desc: 'Whole spices and blends.' },
+  { title: <>Oils &amp;<br />Coconut</>, desc: 'Bulk and retail-ready formats.' },
+  { title: <>Snacks<br />&amp; FMCG</>, desc: 'Demand-led products for your market.' },
 ];
 
 const MARKETS = [
-  { name: 'United Kingdom', flagCode: 'GB', flagFile: 'gb.jpg', flagUrl: 'https://flagcdn.com/w160/gb.jpg', status: 'Established', ports: 'Felixstowe · Southampton · London Gateway' },
-  { name: 'Gulf', flagCode: 'AE', flagFile: 'ae.jpg', flagUrl: 'https://flagcdn.com/w160/ae.jpg', status: 'Established', ports: 'Jebel Ali · Sohar · Hamad' },
-  { name: 'United States', flagCode: 'US', flagFile: 'us.jpg', flagUrl: 'https://flagcdn.com/w160/us.jpg', status: 'Priority', ports: 'Los Angeles · New York · Savannah' },
-  { name: 'Canada', flagCode: 'CA', flagFile: 'ca.jpg', flagUrl: 'https://flagcdn.com/w160/ca.jpg', status: 'Expansion', ports: 'Vancouver · Montreal · Halifax' },
-  { name: 'Australia', flagCode: 'AU', flagFile: 'au.jpg', flagUrl: 'https://flagcdn.com/w160/au.jpg', status: 'Expansion', ports: 'Sydney · Melbourne · Brisbane' },
+  { name: 'United Kingdom', flagCode: 'GB', flagFile: 'gb.jpg', status: 'Established', ports: 'Felixstowe · Southampton · London Gateway' },
+  { name: 'Gulf', flagCode: 'AE', flagFile: 'ae.jpg', status: 'Established', ports: 'Jebel Ali · Sohar · Hamad' },
+  { name: 'United States', flagCode: 'US', flagFile: 'us.jpg', status: 'Priority', ports: 'Los Angeles · New York · Savannah' },
+  { name: 'Canada', flagCode: 'CA', flagFile: 'ca.jpg', status: 'Expansion', ports: 'Vancouver · Montreal · Halifax' },
+  { name: 'Australia', flagCode: 'AU', flagFile: 'au.jpg', status: 'Expansion', ports: 'Sydney · Melbourne · Brisbane' },
 ];
 
+// Duplicated so the CSS marquee loop is seamless (it scrolls exactly one
+// copy's width, then the second identical copy picks up invisibly).
 const LOOPED_RANGE_PRODUCTS = [...RANGE_PRODUCTS, ...RANGE_PRODUCTS];
 
+
 const HERO_SLIDES = [
-  { label: 'The Indian Origin', image: '/images/hex1.png' },
-  { label: 'Our Product Range', image: '/images/hex2.png' },
-  { label: 'From India to the World', image: '/images/hex3.png' },
+  { label: 'The Indian Origin', image: hex1, alt: 'Indian spices and ingredients sourced from India' },
+  { label: 'Our Product Range', image: hex2, alt: 'A collection of premium Indian food products' },
+  { label: 'From India to the World', image: hex3, alt: 'Indian agricultural landscape at golden hour' },
 ];
 
 const MARQUEE_ITEMS = [
@@ -53,14 +39,16 @@ const LOOPED_MARQUEE = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
 const CAPS = [
   {
+    num: '01',
     title: 'Source',
     short: 'Find the right Indian products and trusted suppliers for your requirement.',
     icon: <><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /></>,
-    more: 'We shortlist verified suppliers in Dindigul, Tamil Nadu and across India, compare samples and pricing, and match you with the right producers for your volumes and quality standards.',
+    more: 'We shortlist verified suppliers in Dindigul and across India, compare samples and pricing, and match you with the right producers for your volumes and quality standards.',
     link: '/products',
     linkLabel: 'Explore our products',
   },
   {
+    num: '02',
     title: 'Customize',
     short: 'Private label, pack size and market-specific product preparation.',
     icon: <path d="M12 3v18M3 12h18M7.5 7.5l9 9M16.5 7.5l-9 9" />,
@@ -69,6 +57,7 @@ const CAPS = [
     linkLabel: 'How customization works',
   },
   {
+    num: '03',
     title: 'Prepare',
     short: 'Quality checks, documentation, packaging and destination compliance.',
     icon: <><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" /></>,
@@ -77,6 +66,7 @@ const CAPS = [
     linkLabel: 'View certifications',
   },
   {
+    num: '04',
     title: 'Export',
     short: 'Coordinated handover to logistics and shipment tracking to your market.',
     icon: <path d="M5 12h14M12 5l7 7-7 7" />,
@@ -96,43 +86,26 @@ const REVIEWS = [
 const LOOPED_REVIEWS = [...REVIEWS, ...REVIEWS];
 
 const VALUE_POINTS = [
-  {
-    title: 'Trusted Supplier Network',
-    text: 'We work with carefully evaluated manufacturers and suppliers across Dindigul, Tamil Nadu, and throughout India to source quality products.',
-  },
-  {
-    title: 'Custom Branding & Private Labelling',
-    text: 'Your brand identity, packaging sizes, international-grade packaging and product specifications tailored to your business requirements.',
-  },
-  {
-    title: 'Quality Assurance & Export Compliance',
-    text: 'Product inspections, export-ready packaging and essential documentation coordinated for every shipment.',
-  },
-  {
-    title: 'Dedicated Export Support',
-    text: 'One dedicated team to coordinate your order from initial enquiry and sourcing to shipment and delivery updates.',
-  },
+  { title: 'Trusted suppliers', text: 'Verified producers in Dindigul and across India, checked before we work with them.' },
+  { title: 'Private label ready', text: 'Your brand, pack size and specs, handled from one place.' },
+  { title: 'Export-grade quality', text: 'Quality checks, packaging and documentation on every shipment.' },
+  { title: 'One point of contact', text: 'From first brief to final delivery, one team keeps you updated.' },
 ];
 
 export default function Home() {
   useScrollReveal();
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 
-  useEffect(() => {
-    document.body.classList.add('home-page-active');
-    return () => document.body.classList.remove('home-page-active');
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveHeroSlide((current) => (current + 1) % HERO_SLIDES.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Journey Scroll Animation — real scroll-jacking.
+    // Desktop: page scroll is frozen the instant the journey box reaches the
+    // top of the viewport. Wheel/touch/keyboard input then drives the story
+    // progress directly (no page movement at all) until it hits 0% or 100%,
+    // at which point scroll is released and the page continues normally.
+    // Small screens keep the old lightweight pass-through animation, since
+    // hard-locking scroll on touch devices is a bad, janky experience there.
     const jpath = document.getElementById('jpath');
     const journeyScroll = document.querySelector('.journey-scroll');
     const jtruck = document.getElementById('jtruck');
@@ -148,7 +121,7 @@ export default function Home() {
       const len = jpath.getTotalLength();
       jpath.style.strokeDasharray = len;
 
-      const STAGE_LABELS = ['Source', 'Prepare', 'Ship', 'Deliver'];
+      const STAGE_LABELS = ['01 · Source', '02 · Prepare', '03 · Ship', '04 · Deliver'];
       const STATUS_HTML = [
         'Dindigul<b>Ready to dispatch</b>',
         'Dindigul<b>Packed &amp; quality checked</b>',
@@ -187,6 +160,7 @@ export default function Home() {
       if (reduceMotion) {
         render(1);
       } else if (window.innerWidth <= 1050) {
+        // --- Small screens: simple pass-through, no locking ---
         let ticking = false;
         const updatePassThrough = () => {
           const rect = journeyScroll.getBoundingClientRect();
@@ -199,10 +173,7 @@ export default function Home() {
           ticking = false;
         };
         const onScroll = () => {
-          if (!ticking) {
-            requestAnimationFrame(updatePassThrough);
-            ticking = true;
-          }
+          if (!ticking) { requestAnimationFrame(updatePassThrough); ticking = true; }
         };
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', updatePassThrough);
@@ -212,6 +183,7 @@ export default function Home() {
           window.removeEventListener('resize', updatePassThrough);
         };
       } else {
+        // --- Desktop: hard scroll-lock ---
         let progress = 0;
         let locked = false;
         let lastScrollY = window.scrollY;
@@ -281,6 +253,10 @@ export default function Home() {
           const curTop = rect.top;
           lastTop = curTop;
 
+          // Detect the boundary being crossed between the last frame and this
+          // one, rather than requiring the scroll to land inside a tiny pixel
+          // window — normal/fast scrolling easily jumps past a fixed-pixel
+          // check in a single frame, which silently skipped the lock before.
           const crossedDown = prevTop > 0 && curTop <= 0;
           const crossedUp = prevTop < 0 && curTop >= 0;
           const atBoundary = Math.abs(curTop) < 1;
@@ -296,10 +272,7 @@ export default function Home() {
 
         const onScroll = () => {
           if (rafId) return;
-          rafId = requestAnimationFrame(() => {
-            checkEntry();
-            rafId = null;
-          });
+          rafId = requestAnimationFrame(() => { checkEntry(); rafId = null; });
         };
 
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -320,107 +293,84 @@ export default function Home() {
       }
     }
 
-    return () => cleanupJourney();
+    return () => {
+      cleanupJourney();
+    };
   }, []);
 
   return (
     <>
-      <section className="hero" aria-label="Sri Jothi Traders introduction">
-        <div className="hero-slider" aria-roledescription="carousel" aria-label="Export imagery">
-          <div className="hero-slider-track">
-            {HERO_SLIDES.map((slide, index) => (
-              <div
-                className={`hero-slide${index === activeHeroSlide ? ' is-active' : ''}`}
-                key={slide.image}
-                aria-hidden={index !== activeHeroSlide}
-                style={{ '--hero-image': `url("${slide.image}")` }}
-              >
-                <span className="hero-slide-label">{slide.label}</span>
+
+      <section className="hero">
+        <div className="hero-slider hero-slider-top" aria-roledescription="carousel" aria-label="Export product imagery">
+          <div className="hero-slider-track hero-slider-track-top">
+            {[...HERO_SLIDES, ...HERO_SLIDES].map((s, i) => (
+              <div className="hero-slide" key={i} aria-hidden={i >= HERO_SLIDES.length} style={{ position: 'relative', overflow: 'hidden' }}>
+                <img
+                  className="hero-slide-image"
+                  src={s.image}
+                  alt={s.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                    zIndex: 0,
+                  }}
+                />
+                <span className="hero-slide-label" style={{ position: 'relative', zIndex: 1 }}>
+                  {s.label}
+                </span>
               </div>
             ))}
           </div>
-
-          <div className="hero-desktop-copy">
-            <div className="eyebrow hero-eyebrow"><span className="live-dot"></span>Indian export partner &middot; Est. 2015</div>
-            <h1>Your gateway<br />to India.</h1>
-            <p className="hero-intro">We source, prepare and move Indian products for buyers worldwide &mdash; from trusted suppliers in Dindigul to your market.</p>
-            <div className="hero-actions">
-              <Link className="btn dark" to="/contact">Contact us</Link>
-              <a className="btn light" href="#products">Explore products</a>
-            </div>
-          </div>
-
-          <div className="hero-desktop-services" aria-label="Our export services">
-            <div className="hero-service">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z"/><path d="m4.5 9.7 11.5 6.5 11.5-6.5M16 16.2V29M10 6.3l12 6.6"/></svg>
-              <span>Sourcing from trusted Indian suppliers</span>
-            </div>
-            <div className="hero-service">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h17v15H3zM20 13h5l4 5v5h-9z"/><circle cx="9" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/></svg>
-              <span>Preparation &amp; export, end to end</span>
-            </div>
-            <div className="hero-service">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c4 4 6 8.5 6 13s-2 9-6 13c-4-4-6-8.5-6-13s2-9 6-13Z"/></svg>
-              <span>Delivery to global buyers</span>
-            </div>
-          </div>
         </div>
 
-        <div className="hero-mobile-panel">
+        <div className="wrap hero-copy">
           <div className="eyebrow hero-eyebrow"><span className="live-dot"></span>Indian export partner &middot; Est. 2015</div>
-          <h1>Your gateway<br />to India.</h1>
-          <p className="hero-intro">We source, prepare and move Indian products for buyers worldwide &mdash; from trusted suppliers in Dindigul,Tamil Nadu,India to your market.</p>
-          <div className="hero-actions">
-            <Link className="btn dark" to="/contact">Contact us <span aria-hidden="true">↗</span></Link>
-            <a className="btn light" href="#products">Explore products</a>
-          </div>
+          <h1><span className="line"><span className="word">Your</span> <span className="word">gateway</span></span> <span className="line"><span className="word">to</span> <span className="word"><em>India.</em></span></span></h1>
+          <p className="hero-intro">We source, prepare and move Indian products for buyers worldwide &mdash; from trusted suppliers in Dindigul to your market.</p>
+          <div className="hero-actions"><Link className="btn dark" to="/contact">Contact us</Link><a className="btn light" href="#products">Explore products</a></div>
+        </div>
 
-          <div className="hero-mobile-services" aria-label="Our export services">
-            <div className="hero-service">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z"/><path d="m4.5 9.7 11.5 6.5 11.5-6.5M16 16.2V29M10 6.3l12 6.6"/></svg>
-              <span>Sourcing from trusted suppliers</span>
-            </div>
-            <div className="hero-service">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h17v15H3zM20 13h5l4 5v5h-9z"/><circle cx="9" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/></svg>
-              <span>Preparation &amp; export, end to end</span>
-            </div>
-            <div className="hero-service">
-              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c4 4 6 8.5 6 13s-2 9-6 13c-4-4-6-8.5-6-13s2-9 6-13Z"/></svg>
-              <span>Delivery to global buyers</span>
-            </div>
-          </div>
-
-          <div className="hero-pagination" role="group" aria-label="Choose hero slide">
-            {HERO_SLIDES.map((slide, index) => (
-              <button
-                className={index === activeHeroSlide ? 'is-active' : ''}
-                type="button"
-                key={slide.image}
-                aria-label={`Show slide ${index + 1}: ${slide.label}`}
-                aria-pressed={index === activeHeroSlide}
-                onClick={() => setActiveHeroSlide(index)}
-              />
+        <div className="hero-slider hero-slider-bottom" aria-roledescription="carousel" aria-label="Export product imagery">
+          <div className="hero-slider-track hero-slider-track-bottom">
+            {[...HERO_SLIDES, ...HERO_SLIDES].map((s, i) => (
+              <div className="hero-slide" key={i} aria-hidden={i >= HERO_SLIDES.length} style={{ position: 'relative', overflow: 'hidden' }}>
+                <img
+                  className="hero-slide-image"
+                  src={s.image}
+                  alt={s.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                    zIndex: 0,
+                  }}
+                />
+                <span className="hero-slide-label" style={{ position: 'relative', zIndex: 1 }}>
+                  {s.label}
+                </span>
+              </div>
             ))}
           </div>
         </div>
-
-        <div className="hero-desktop-pagination" role="group" aria-label="Choose hero slide">
-          {HERO_SLIDES.map((slide, index) => (
-            <button
-              className={index === activeHeroSlide ? 'is-active' : ''}
-              type="button"
-              key={slide.image}
-              aria-label={`Show slide ${index + 1}: ${slide.label}`}
-              aria-pressed={index === activeHeroSlide}
-              onClick={() => setActiveHeroSlide(index)}
-            />
-          ))}
-        </div>
       </section>
 
+      {/* 01 — Who we are */}
       <section className="section intro" id="about">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">01</div>
             <div className="eyebrow reveal">Who we are</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>More than a supplier.</span>{' '}
@@ -440,9 +390,11 @@ export default function Home() {
         </div>
       </div>
 
+      {/* 02 — What we do */}
       <section className="section dark-section" id="export">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">02</div>
             <div className="eyebrow reveal">What we do</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>From the first product brief</span>{' '}
@@ -451,13 +403,22 @@ export default function Home() {
           </div>
           <div className="cap-grid" data-stagger>
             {CAPS.map((c, i) => (
-              <article className="cap reveal" key={c.title} tabIndex={0} style={{ '--i': i }} aria-label={`${c.title}: ${c.short}`}>
+              <article
+                className="cap reveal"
+                key={c.num}
+                tabIndex={0}
+                style={{ '--i': i }}
+                aria-label={`${c.title}: ${c.short}`}
+              >
+                <span className="cap-num">{c.num}</span>
                 <div className="cap-icon"><svg viewBox="0 0 24 24">{c.icon}</svg></div>
                 <h3>{c.title}</h3>
                 <p className="cap-short">{c.short}</p>
                 <div className="cap-details">
                   <p>{c.more}</p>
-                  <Link className="cap-detail-link" to={c.link}>{c.linkLabel} <span aria-hidden="true">↗</span></Link>
+                  <Link className="cap-detail-link" to={c.link}>
+                    {c.linkLabel} <span aria-hidden="true">↗</span>
+                  </Link>
                 </div>
                 <div className="cap-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10" /></svg></div>
               </article>
@@ -466,41 +427,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 03 — Our range */}
       <section className="section products-section" id="products">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">03</div>
             <div className="eyebrow reveal">Our range</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>Indian products, prepared</span>{' '}
               <span>for your market.</span>
             </h2>
           </div>
+
           <div className="products-carousel reveal">
             <div className="products-track">
               {LOOPED_RANGE_PRODUCTS.map((p, i) => (
                 <article className="product" key={i} aria-hidden={i >= RANGE_PRODUCTS.length}>
-                  <div className="product-art">
-                    <img
-                      className="product-image"
-                      src={p.image}
-                      alt={p.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+                  <div className="product-art"></div>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
                 </article>
               ))}
             </div>
           </div>
-          <Link className="btn dark reveal" style={{ marginTop: '28px' }} to="/products">See all categories &rarr;</Link>
+
+          <Link className="btn dark reveal" style={{ marginTop: '28px' }} to="/products">See all seven categories &rarr;</Link>
         </div>
       </section>
 
+      {/* 04 — Private label */}
       <section className="section statement">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">04</div>
             <div className="eyebrow reveal">Private label</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>Your brand.</span>{' '}
@@ -512,47 +471,65 @@ export default function Home() {
         </div>
       </section>
 
+      {/* <section className="section journey" id="journey">
+        <div className="wrap journey-copy">
+          <div><div className="eyebrow reveal">Export in motion</div><h2 className="display text-reveal reveal" data-stagger><span>Watch the shipment</span><span>move to your market.</span></h2></div>
+        </div>
+        <div className="journey-scroll">
+          <div className="journey-pin">
+            <div className="wrap">
+              <div className="journey-visual">
+                <div className="jstatus" id="jstatus">Dindigul<b>Ready to dispatch</b></div>
+                <svg className="journey-svg" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid meet">
+                  <path className="jline-glow" d="M100 330 C300 190 420 370 610 260 S900 110 1090 220" />
+                  <path id="jpath" className="jline" d="M100 330 C300 190 420 370 610 260 S900 110 1090 220" />
+                  <circle className="jdot" cx="100" cy="330" r="7" /><circle className="jdot" cx="610" cy="260" r="6" /><circle className="jdot" cx="1090" cy="220" r="6" />
+                  <g id="jtruck"><rect className="jtruck" x="-28" y="-14" width="38" height="20" rx="3" /><path className="jtruck" d="M10 -8h14l9 9v5H10z" /><circle cx="-17" cy="8" r="4" fill="#171a18" /><circle cx="20" cy="8" r="4" fill="#171a18" /></g>
+                  <g id="jship" opacity="0"><path className="jship" d="M-55 5h100l-12 18h-72z" /><rect className="jtruck" x="-35" y="-15" width="22" height="18" /><rect className="jtruck" x="-9" y="-15" width="22" height="18" /><rect className="jtruck" x="17" y="-15" width="22" height="18" /></g>
+                  <text className="jlabel" x="85" y="365">DINDIGUL</text><text className="jlabel" x="580" y="295">PORT</text><text className="jlabel" x="1040" y="185">YOUR MARKET</text>
+                </svg>
+                <div className="journey-stage" id="journeyStage">01 · Source</div>
+                <div className="journey-progress-track"><div className="journey-progress-fill" id="journeyProgressFill"></div></div>
+              </div>
+              <div className="journey-words"><div className="journey-word active">Source</div><div className="journey-word">Prepare</div><div className="journey-word">Ship</div><div className="journey-word">Deliver</div></div>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
+      {/* 05 — Where we go */}
       <section className="section markets" id="markets">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">05</div>
             <div className="eyebrow reveal">Where we go</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>India to wherever you need it.</span>
             </h2>
           </div>
-          <div className="markets-carousel reveal" aria-label="Our international markets">
-            <div className="markets-carousel-track">
-              {[...MARKETS, ...MARKETS].map((market, index) => (
-                <article
-                  className="country-market-card"
-                  key={`${market.name}-${index}`}
-                  aria-hidden={index >= MARKETS.length}
-                >
-                  <div className="country-market-flag">
-                    <img src={market.flagUrl} alt={`${market.name} flag`} loading="lazy" />
+          <div className="markets-grid" data-stagger>
+            {MARKETS.map((market) => (
+              <div className="market-card blur-reveal" key={market.name}>
+                <div className="market-card-top">
+                  <div className="market-flag-placeholder" role="img" aria-label={`${market.name} flag image placeholder`} data-flag-file={market.flagFile}>
+                    <span className="market-flag-code">{market.flagCode}</span>
+                    <span className="market-flag-label">{market.flagFile}</span>
                   </div>
-                  <h3 className="country-market-title">{market.name}</h3>
-                  <div className="country-market-ports-label">Major Ports</div>
-                  <div className="country-market-ports-row">
-                    <svg className="country-market-ship" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                      <path d="M5 18.5h22l-3.1 6.1a3 3 0 0 1-2.7 1.6H10.8a3 3 0 0 1-2.7-1.6L5 18.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
-                      <path d="M9 18.5v-7h14v7M13 11.5V7.8h6v3.7M3.5 28c2.1-1.3 3.5-1.3 5.6 0 2.1 1.3 3.5 1.3 5.6 0 2.1-1.3 3.5-1.3 5.6 0 2.1 1.3 3.5 1.3 5.6 0 1.1-.7 2-.9 3.1-.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    <p className="country-market-ports">{market.ports}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  <span className="market-status">{market.status}</span>
+                </div>
+                <h3>{market.name}</h3>
+                <p className="market-ports">{market.ports}</p>
+              </div>
+            ))}
           </div>
-          <Link className="btn dark reveal" style={{ marginTop: '28px' }} to="/destinations">
-            View all destinations &rarr;
-          </Link>
         </div>
       </section>
 
+      {/* 06 — Why Sri Jothi */}
       <section className="section why" id="why">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">06</div>
             <div className="eyebrow reveal">Why Sri Jothi</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>Why buyers choose</span>{' '}
@@ -562,6 +539,7 @@ export default function Home() {
           <div className="why-grid" data-stagger>
             {VALUE_POINTS.map((v, i) => (
               <article className="why-item reveal" key={v.title} style={{ '--i': i }}>
+                <span className="why-num">0{i + 1}</span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
               </article>
@@ -570,9 +548,12 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* 07 — Reviews */}
       <section className="section reviews" id="reviews">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">07</div>
             <div className="eyebrow reveal">Reviews</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>What buyers say</span>{' '}
@@ -593,9 +574,13 @@ export default function Home() {
         </div>
       </section>
 
+
+
+      {/* 08 — Contact */}
       <section className="section contact-section" id="contact">
         <div className="wrap">
           <div className="home-section-head">
+            <div className="section-number reveal">08</div>
             <div className="eyebrow reveal">Let's move something</div>
             <h2 className="display text-reveal reveal" data-stagger>
               <span>Tell us what you need.</span>{' '}
@@ -608,6 +593,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+
+
+
     </>
   );
 }
