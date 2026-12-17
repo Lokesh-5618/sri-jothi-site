@@ -1,6 +1,11 @@
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
+
+import hex1 from '../assets/hex1.png';
+import hex2 from '../assets/hex2.png';
+import hex3 from '../assets/hex3.png';
 
 const RANGE_PRODUCTS = [
   {
@@ -40,9 +45,9 @@ const MARKETS = [
 const LOOPED_RANGE_PRODUCTS = [...RANGE_PRODUCTS, ...RANGE_PRODUCTS];
 
 const HERO_SLIDES = [
-  { label: 'The Indian Origin', image: '/images/hex1.png' },
-  { label: 'Our Product Range', image: '/images/hex2.png' },
-  { label: 'From India to the World', image: '/images/hex3.png' },
+  { label: 'The Indian Origin', image: hex1 },
+  { label: 'Our Product Range', image: hex2 },
+  { label: 'From India to the World', image: hex3 },
 ];
 
 const MARQUEE_ITEMS = [
